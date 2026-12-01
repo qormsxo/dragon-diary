@@ -1,5 +1,6 @@
 package com.dragondiary.app.ui
 
+import com.dragondiary.app.ui.art.LocalDragonColor
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -142,7 +143,7 @@ private fun AppContent(vm: AppViewModel, settings: SettingsState) {
   val openWrite: () -> Unit = { vm.startNewDraft(); push(Route.Write) }
   val openEntry: (Long) -> Unit = { push(Route.Reader(it)) }
 
-  CompositionLocalProvider(LocalNotice provides notice) {
+  CompositionLocalProvider(LocalNotice provides notice, LocalDragonColor provides settings.dragonColor) {
     Box(Modifier.fillMaxSize().background(DiaryTheme.colors.background)) {
       val tab = (current as? Route.Tab)?.tab
       // 탭 화면 아래쪽 여백: 내비게이션 바 높이 + 시스템 내비게이션 영역

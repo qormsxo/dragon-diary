@@ -1,5 +1,7 @@
 package com.dragondiary.app.ui.screens.home
 
+import com.dragondiary.app.ui.art.SceneRequest
+import com.dragondiary.app.ui.art.SceneFrame
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -129,7 +131,11 @@ private data class HomeState(
   val todayEntry: DiaryEntry?,
   val recent: List<DiaryEntry>,
   val dragonColor: DragonColor,
-)
+) {
+  /** 오늘 기록이 있으면 그 기분·조각의 장면, 없으면 기본 장면 */
+  fun scene(): SceneRequest =
+    todayEntry?.let { DiaryArt.sceneFor(it, dragonColor) } ?: DiaryArt.sceneFor(null, emptyList(), dragonColor, today)
+}
 
 private data class CalendarActions(val prev: () -> Unit, val next: () -> Unit, val day: (LocalDate) -> Unit)
 
@@ -277,9 +283,11 @@ private fun NightTodayCard(s: HomeState, actions: HomeActions) {
       )
       Pill(if (written) "작성 완료" else "미작성", c.secondaryContainer.copy(alpha = 0.5f), c.secondaryFixedDim)
     }
-    ArtFrame(
-      s.todayEntry?.let { DiaryArt.storyFor(it.id) } ?: DiaryArt.background(ArtPlace.TodayScene, true),
+    SceneFrame(
+      s.scene(),
       Modifier.fillMaxWidth().aspectRatio(ArtPlace.TodayScene.ratio).clip(DiaryTheme.shapes.panel),
+      dragonHeight = 0.46f,
+      dragonVBias = 0.8f,
     ) {
       NightScenePlaceholder(
         Icons.Outlined.Brush,
@@ -419,9 +427,11 @@ private fun StorybookTodayCard(s: HomeState, actions: HomeActions) {
         )
       }
       val shape = RoundedCornerShape(16.dp)
-      ArtFrame(
-        s.todayEntry?.let { DiaryArt.storyFor(it.id) } ?: DiaryArt.background(ArtPlace.TodayScene, false),
+      SceneFrame(
+        s.scene(),
         Modifier.fillMaxWidth().aspectRatio(ArtPlace.TodayScene.ratio).clip(shape),
+        dragonHeight = 0.46f,
+      dragonVBias = 0.8f,
       ) {
         ParchmentScenePlaceholder(Icons.Outlined.AutoFixHigh, "별밤용이 동화 삽화가 그려질 자리예요", "16:10 삽화 영역 (400x250)", shape)
       }
@@ -433,8 +443,8 @@ private fun StorybookTodayCard(s: HomeState, actions: HomeActions) {
           fontWeight = FontWeight.Bold,
         )
         Text(
-          if (written) "오늘의 기록이 저장되었어요. 삽화 생성 기능이 연결되면 이 자리에 동화 삽화가 피어나요."
-          else "기록을 남겨주시면 이 자리에 아기용의 마법 동화 삽화가 피어날 거예요.",
+          if (written) "오늘의 기분과 조각에 맞춰 아기 용이 ${s.scene().room.korean}에 머물러요. 동화 삽화 생성은 아직 준비 중이에요."
+          else "기록을 남기면 기분과 조각에 맞춰 아기 용의 표정과 머무는 방이 바뀌어요.",
           style = t.bodySm,
           color = c.outline,
         )

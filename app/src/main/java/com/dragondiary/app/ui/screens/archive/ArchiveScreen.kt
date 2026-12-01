@@ -1,5 +1,7 @@
 package com.dragondiary.app.ui.screens.archive
 
+import com.dragondiary.app.ui.art.entryScene
+import com.dragondiary.app.ui.art.SceneFrame
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -330,7 +332,7 @@ private fun ArchiveCard(e: DiaryEntry, onClick: () -> Unit, onDelete: () -> Unit
       .clickable(onClick = onClick)
       .padding(14.dp),
   ) {
-    ArtFrame(DiaryArt.storyFor(e.id), Modifier.size(80.dp).clip(RoundedCornerShape(12.dp))) {
+    SceneFrame(entryScene(e), Modifier.size(80.dp).clip(RoundedCornerShape(12.dp)), dragonHeight = 0.72f) {
       ThumbPlaceholder(iconTint = c.outline, shape = RoundedCornerShape(12.dp), dashed = true)
     }
     Spacer(Modifier.width(14.dp))
@@ -393,7 +395,7 @@ private fun GridCard(e: DiaryEntry, modifier: Modifier, onClick: () -> Unit) {
       .clip(shape).background(c.card).border(1.dp, c.cardBorder, shape)
       .clickable(onClick = onClick).padding(10.dp),
   ) {
-    ArtFrame(DiaryArt.storyFor(e.id), Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp))) {
+    SceneFrame(entryScene(e), Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)), dragonHeight = 0.62f) {
       ThumbPlaceholder(iconTint = c.outline, shape = RoundedCornerShape(12.dp), dashed = true)
     }
     Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {

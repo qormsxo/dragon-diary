@@ -1,5 +1,7 @@
 package com.dragondiary.app.ui.components
 
+import com.dragondiary.app.ui.art.entryScene
+import com.dragondiary.app.ui.art.SceneFrame
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,7 +69,7 @@ fun RecentEntryCard(entry: DiaryEntry, onClick: () -> Unit) {
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-      ArtFrame(DiaryArt.storyFor(entry.id), Modifier.size(80.dp).clip(s.thumb)) {
+      SceneFrame(entryScene(entry), Modifier.size(80.dp).clip(s.thumb), dragonHeight = 0.72f) {
         ThumbPlaceholder(icon = entry.thumbIcon(), label = null)
       }
       Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -104,7 +106,7 @@ fun RecentEntryCard(entry: DiaryEntry, onClick: () -> Unit) {
         .padding(14.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      ArtFrame(DiaryArt.storyFor(entry.id), Modifier.size(80.dp).clip(s.thumb)) {
+      SceneFrame(entryScene(entry), Modifier.size(80.dp).clip(s.thumb), dragonHeight = 0.72f) {
         ThumbPlaceholder(
           icon = entry.thumbIcon(),
           iconTint = entry.mood?.tone?.let { toneDot(it) } ?: c.toneViolet,

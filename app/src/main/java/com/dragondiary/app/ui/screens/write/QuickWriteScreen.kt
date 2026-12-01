@@ -1,5 +1,7 @@
 package com.dragondiary.app.ui.screens.write
 
+import com.dragondiary.app.ui.art.LocalDragonColor
+import com.dragondiary.app.ui.art.SceneFrame
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -149,7 +151,7 @@ fun QuickWriteScreen(draft: DiaryDraft, actions: WriteActions) {
       TagSection(draft, actions)
       MemoSection(draft, actions)
       WhisperCard(draft)
-      BannerSlot()
+      BannerSlot(draft)
       Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = if (dark) 8.dp else 4.dp)) {
         PrimaryCta(
           if (dark) "오늘의 동화 장면 생성하기" else "오늘의 동화 장면 빚기",
@@ -569,7 +571,7 @@ private fun WhisperCard(draft: DiaryDraft) {
 
 /** 하단 수채화 배너 자리 (원본은 흐릿한 배경 사진 + 가운데 알약 문구) */
 @Composable
-private fun BannerSlot() {
+private fun BannerSlot(draft: DiaryDraft) {
   val c = DiaryTheme.colors
   val t = DiaryTheme.type
   val shape = if (c.isDark) DiaryTheme.shapes.section else RoundedCornerShape(24.dp)
@@ -578,7 +580,8 @@ private fun BannerSlot() {
       .then(if (c.isDark) Modifier else Modifier.border(1.dp, c.outlineVariant.copy(alpha = 0.6f), shape)),
     contentAlignment = Alignment.Center,
   ) {
-    ArtFrame(DiaryArt.background(ArtPlace.WriteBanner, c.isDark), Modifier.fillMaxSize()) {
+    val scene = DiaryArt.sceneFor(draft.mood, draft.tags, LocalDragonColor.current, draft.date)
+    SceneFrame(scene, Modifier.fillMaxSize(), dragonHeight = 0.8f, dragonBias = 0.85f) {
       // 배경 그림이 없을 때: 바탕색 그라데이션만
       Box(
         Modifier.fillMaxSize().background(
@@ -603,7 +606,7 @@ private fun BannerSlot() {
       Icon(Icons.Outlined.Palette, null, Modifier.size(15.dp), tint = c.primary)
       Spacer(Modifier.width(8.dp))
       Text(
-        if (c.isDark) "별빛 수채화 스타일 동화 삽화 자동 생성" else "따스한 수채화 동화 삽화 자동 생성",
+        "${scene.room.korean} · ${scene.emotion.korean} 아기 용",
         style = if (c.isDark) t.labelSm else t.labelMd.copy(fontSize = 12.sp),
         color = if (c.isDark) c.onSurfaceVariant else c.onPrimaryContainer,
         fontWeight = if (c.isDark) null else FontWeight.SemiBold,

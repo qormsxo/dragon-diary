@@ -20,7 +20,7 @@ enum class Mood(
   val tone: MoodTone,
   val dragon: DragonEmotion,
 ) {
-  Healing("🌙", "포근한 힐링", "포근함", "🌸", "포근한", MoodTone.Violet, DragonEmotion.Affection),
+  Healing("🌙", "포근한 힐링", "포근함", "🌸", "포근한", MoodTone.Violet, DragonEmotion.Calm),
   Proud("🍯", "달콤한 뿌듯함", "달콤함", "✨", "뿌듯한", MoodTone.Gold, DragonEmotion.Pride),
   Thoughtful("☕", "조용한 사색", "사색", "☕", "차분한", MoodTone.Violet, DragonEmotion.Curiosity),
   Tired("🌧️", "토닥토닥 지침", "지침", "🌙", "지친", MoodTone.Peach, DragonEmotion.Exhaustion),
@@ -28,23 +28,57 @@ enum class Mood(
 }
 
 /**
- * 드래곤 감정 그림 키. 프로젝트 루트 asset/ 폴더의 파일 이름(한글)과 1:1로 맞춘다.
- * 리소스 이름 규칙: res/drawable-nodpi/dragon_<resKey>.webp (또는 .png)
+ * 드래곤 감정 그림 키. 프로젝트 루트 asset/dragon/ 폴더의 파일 이름(한글)과 1:1로 맞춘다.
+ * 리소스 이름 규칙: res/drawable-nodpi/dragon_<resKey>.webp
  */
 enum class DragonEmotion(val korean: String, val resKey: String) {
+  Moved("감동", "moved"),
   Gratitude("감사", "gratitude"),
+  Determination("결심", "determination"),
+  Empathy("공감", "empathy"),
+  Longing("그리움", "longing"),
   Anticipation("기대감", "anticipation"),
   Joy("기쁨", "joy"),
+  Nervous("긴장", "nervous"),
   Surprise("놀라움", "surprise"),
+  Frustration("답답함", "frustration"),
+  Fear("두려움", "fear"),
+  Satisfaction("만족", "satisfaction"),
+  Daze("멍함", "daze"),
   Lethargy("무기력", "lethargy"),
+  Shyness("부끄러움", "shyness"),
+  Anger("분노", "anger"),
+  Anxiety("불안", "anxiety"),
   Sadness("슬픔", "sadness"),
+  Bittersweet("아쉬움, 씁쓸함", "bittersweet"),
+  Relief("안도", "relief"),
   Affection("애정과 호감", "affection"),
   Loneliness("외로움", "loneliness"),
   Pride("자부심", "pride"),
+  Guilt("죄책감", "guilt"),
+  Jealousy("질투", "jealousy"),
+  Irritation("짜증", "irritation"),
   Exhaustion("탈진", "exhaustion"),
+  Calm("평온함", "calm"),
   Curiosity("호기심", "curiosity"),
+  Confusion("혼란", "confusion"),
+  Regret("후회", "regret"),
   Excitement("흥분", "excitement"),
   Hope("희망", "hope"),
+}
+
+/**
+ * 장면 배경이 되는 방. asset/background/ 폴더의 파일 이름(한글)과 1:1.
+ * 리소스 이름 규칙: res/drawable-nodpi/room_<resKey>.webp
+ */
+enum class Room(val korean: String, val resKey: String) {
+  Cafe("감성적인 카페", "cafe"),
+  LivingRoom("따뜻한 거실", "living_room"),
+  Kitchen("아늑한 주방", "kitchen"),
+  Bedroom("아늑한 침실", "bedroom"),
+  Bath("욕실과 휴식공간", "bath"),
+  Desk("책상과 작업공간", "desk"),
+  Library("판타지 도서관", "library"),
 }
 
 /** '무슨 일이 있었나요?' 조각. 다크(_2)와 라이트(_4) 원본의 문구가 달라 둘 다 보관한다. */

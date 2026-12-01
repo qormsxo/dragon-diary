@@ -1,5 +1,7 @@
 package com.dragondiary.app.ui.screens.reader
 
+import com.dragondiary.app.ui.art.entryScene
+import com.dragondiary.app.ui.art.SceneFrame
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -194,6 +196,7 @@ private fun StoryPlate(entry: DiaryEntry, volume: Int) {
   val t = DiaryTheme.type
   val notice = LocalNotice.current
   val shape = DiaryTheme.shapes.section
+  val scene = entryScene(entry)
   Box(
     Modifier.fillMaxWidth().aspectRatio(3f / 4f)
       .glow(shape, c.shadow.copy(alpha = if (c.isDark) 0.7f else 0.12f), 36.dp, offsetY = 12.dp)
@@ -201,7 +204,7 @@ private fun StoryPlate(entry: DiaryEntry, volume: Int) {
       .background(c.surfaceContainerLow)
       .then(if (c.isDark) Modifier else Modifier.border(1.dp, c.cardBorder, shape)),
   ) {
-    ArtFrame(DiaryArt.storyFor(entry.id), Modifier.fillMaxSize(), contentDescription = "동화 삽화") {
+    SceneFrame(scene, Modifier.fillMaxSize(), dragonHeight = 0.34f, dragonVBias = 0.72f) {
       Box(
         Modifier.fillMaxSize().background(
           Brush.verticalGradient(listOf(c.secondaryContainer.copy(alpha = 0.2f), c.surfaceContainerLow, c.surfaceContainerLowest)),
@@ -250,10 +253,15 @@ private fun StoryPlate(entry: DiaryEntry, volume: Int) {
         contentAlignment = Alignment.Center,
       ) { Icon(Icons.Outlined.Fullscreen, "크게 보기", Modifier.size(18.dp), tint = c.onSurface) }
     }
-    Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+      Modifier.align(Alignment.BottomStart).fillMaxWidth()
+        .background(Brush.verticalGradient(listOf(Color.Transparent, c.surfaceContainerLowest.copy(alpha = 0.9f))))
+        .padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 16.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
       Icon(Icons.Outlined.Flare, null, Modifier.size(14.dp), tint = c.secondary)
       Spacer(Modifier.width(6.dp))
-      Text("1536 × 2048 px · Bedtime Story", style = t.labelSm, color = c.onSurfaceVariant.copy(alpha = 0.8f), modifier = Modifier.weight(1f))
+      Text("${scene.room.korean} · ${scene.emotion.korean}", style = t.labelSm, color = c.onSurface, modifier = Modifier.weight(1f))
       Text("별밤용과 함께하는 밤", style = t.labelSm, color = if (c.isDark) c.primaryFixedDim else c.primary)
     }
   }
