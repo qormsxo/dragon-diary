@@ -29,13 +29,13 @@ Stitch로 만든 디자인 시안을 Jetpack Compose로 옮긴 안드로이드 �
 ## 동작 여부
 
 **동작함**
+- 기분·이야기 조각에 맞춰 아기 용 표정(33가지)과 머무는 방(7곳)이 바뀌는 장면
 - 일기 작성, 수정, 삭제, 임시 보관 (앱을 다시 켜도 유지)
 - 테마 전환, 글자 크기, 드래곤 꾸미기 설정 저장
 - 기록 보관소 검색과 필터, 달력 기록 표시
 
 **아직 없음** (화면에 "준비 중" 또는 "연결 대기"로 표시)
 - AI 동화 생성과 삽화 생성
-- 드래곤·배경 그림 (지금은 테마별 플레이스홀더)
 - 알림, 데이터 내보내기, 공유, 추가 글꼴
 
 ## 기술 스택
@@ -72,23 +72,38 @@ app/src/main/java/com/dragondiary/app/
    ├─ components/         공용 컴포넌트, 플레이스홀더
    └─ screens/            화면별 Composable
 stitch_dragon_fantasy_diary_app/   디자인 원본 시안 (HTML, PNG)
+tools/convert_assets.py            asset/ 원본 → 앱 그림 변환
 ```
 
-## 그림 넣기
+## 그림
 
-그림 파일을 `app/src/main/res/drawable-nodpi/` 에 정해진 이름으로 넣고 다시 빌드하면, 코드를 고치지 않아도 플레이스홀더 대신 그림이 나옵니다.
+원본 그림은 `asset/` 폴더에 두고(git에는 올리지 않음), 변환한 WebP만 앱에 넣습니다.
 
-드래곤은 아래 순서로 먼저 찾은 파일을 씁니다.
+```powershell
+pip install pillow numpy scipy
+python tools/convert_assets.py
+```
 
-1. `dragon_<yyyyMMdd>` : 그 날짜 전용
-2. `dragon_<감정>_<체색>`
-3. `dragon_<감정>`
-4. `dragon_default_<체색>`
-5. `dragon_default`
+- `asset/dragon/<감정>.png` → `dragon_<키>.webp`: 흰 종이 바탕을 지워 투명하게 만든 512px
+- `asset/background/<방>.png` → `room_<키>.webp`: 1080px
 
-- 감정: `gratitude`, `anticipation`, `joy`, `surprise`, `lethargy`, `sadness`, `affection`, `loneliness`, `pride`, `exhaustion`, `curiosity`, `excitement`, `hope`
-- 체색: `amber`, `violet`, `peach`, `cream`, `moss`
-- 배경: `bg_today_scene_night`, `bg_today_scene_day`, `bg_write_banner_night`, `bg_write_banner_day`
-- 기록별 삽화: `story_<기록id>`
+결과는 `app/src/main/res/drawable-nodpi/` 에 들어갑니다. 그림만 바꿀 때는 원본을 덮어쓰고 스크립트를 다시 돌리면 됩니다.
+감정이나 방을 새로 추가하면 스크립트의 표와 [`Models.kt`](app/src/main/java/com/dragondiary/app/data/Models.kt) 의 `DragonEmotion` / `Room` 에 같은 키를 넣습니다.
 
-이름 규칙과 선택 순서는 [`DiaryArt.kt`](app/src/main/java/com/dragondiary/app/ui/art/DiaryArt.kt) 에 있습니다.
+### 장면 고르는 규칙 ([`DiaryArt.kt`](app/src/main/java/com/dragondiary/app/ui/art/DiaryArt.kt))
+
+- **방:** 먼저 고른 이야기 조각으로 정합니다. 맞는 조각이 없으면 기분으로, 기분도 없으면 판타지 도서관.
+
+  | 조각 | 방 |
+  |---|---|
+  | 차 한 잔, 친구와의 수다 | 감성적인 카페 |
+  | 서점/책, 별보기 | 판타지 도서관 |
+  | 저녁 식사 | 아늑한 주방 |
+  | 낮잠, 비 | 아늑한 침실 |
+  | 업무/공부, 칭찬 | 책상과 작업공간 |
+  | 혼자만의 여유 | 욕실과 휴식공간 |
+  | 내 방, 산책, 밤바람 | 따뜻한 거실 |
+
+- **아기 용:** 기분으로 정합니다. 포근한 힐링 → 평온함, 달콤한 뿌듯함 → 자부심, 조용한 사색 → 호기심, 토닥토닥 지침 → 탈진, 반짝이는 설렘 → 기대감. 기분이 없으면 평온함.
+- `dragon_<yyyyMMdd>` 파일이 있으면 그날은 그 그림이 가장 먼저 쓰입니다.
+- `story_<기록id>` 파일(나중에 생성될 기록별 삽화)이 있으면 장면 대신 그 그림을 씁니다.
